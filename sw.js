@@ -1,5 +1,5 @@
 // Bump VERSION when a cached file changes so installed copies refresh.
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 const CACHE = `unit-converter-${VERSION}`;
 
 const SHELL = [
