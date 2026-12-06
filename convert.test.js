@@ -212,3 +212,10 @@ test("app shell is static, installable, and wired together", () => {
   assert.ok(statSync(join(root, "docs/desktop.png")).size < 1024 * 1024);
   assert.ok(statSync(join(root, "docs/mobile.png")).size < 1024 * 1024);
 });
+
+test("converts the shortest and longest length units without rounding away a light-year fraction", () => {
+  assert.equal(convert("length", "m", "um", 1), 1_000_000);
+  assert.equal(convert("length", "fur", "ft", 1), 660);
+  assert.equal(convert("length", "ly", "m", 1), 299_792_458 * 86_400 * 365.25);
+  assert.equal(formatNumber(convert("length", "m", "ly", 1)), "1.057e-16");
+});

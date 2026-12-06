@@ -7,9 +7,10 @@ export const categories = [
   {
     id: "length",
     label: "Length",
-    hint: "Metric, imperial, and nautical miles.",
+    hint: "Metric, imperial, nautical, and astronomical lengths.",
     defaults: ["m", "ft"],
     units: [
+      { id: "um", name: "micrometer", symbol: "µm", factor: 1e-6, group: "Metric" },
       { id: "mm", name: "millimeter", symbol: "mm", factor: 0.001, group: "Metric" },
       { id: "cm", name: "centimeter", symbol: "cm", factor: 0.01, group: "Metric" },
       { id: "m", name: "meter", symbol: "m", factor: 1, group: "Metric" },
@@ -17,8 +18,10 @@ export const categories = [
       { id: "in", name: "inch", symbol: "in", factor: 0.0254, group: "Imperial / US" },
       { id: "ft", name: "foot", symbol: "ft", factor: 0.3048, group: "Imperial / US" },
       { id: "yd", name: "yard", symbol: "yd", factor: 0.9144, group: "Imperial / US" },
+      { id: "fur", name: "furlong", symbol: "fur", factor: 201.168, group: "Imperial / US" },
       { id: "mi", name: "mile", symbol: "mi", factor: 1609.344, group: "Imperial / US" },
       { id: "nmi", name: "nautical mile", symbol: "nmi", factor: 1852, group: "Nautical" },
+      { id: "ly", name: "light-year", symbol: "ly", factor: 9_460_730_472_580_800, group: "Astronomical" },
     ],
   },
   {
@@ -237,10 +240,9 @@ export function formatNumber(value) {
   const negative = value < 0;
   const magnitude = Math.abs(value);
   const nearest = Math.round(magnitude);
-  if (Number.isSafeInteger(nearest)) {
+  if (nearest !== 0 && Number.isSafeInteger(nearest)) {
     const scale = Math.max(1, nearest);
     if (Math.abs(magnitude - nearest) <= scale * 1e-10) {
-      if (nearest === 0) return "0";
       return `${negative ? "-" : ""}${nearest}`;
     }
   }
@@ -280,6 +282,8 @@ function fromKelvin(unitId, kelvin) {
     case "c":
       return kelvin - 273.15;
     case "f":
+      // Preserve the exact zero point when a Fahrenheit value goes through kelvins.
+      if (kelvin === toKelvin("f", 0)) return 0;
       return ((kelvin - 273.15) * 9) / 5 + 32;
     case "k":
       return kelvin;
