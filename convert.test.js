@@ -213,6 +213,21 @@ test("app shell is static, installable, and wired together", () => {
   assert.ok(statSync(join(root, "docs/mobile.png")).size < 1024 * 1024);
 });
 
+test("shows exact temperature zeros and still shows a light-year fraction", () => {
+  assert.equal(convert("temperature", "k", "c", 273.15), 0);
+  assert.equal(formatNumber(convert("temperature", "k", "c", 273.15)), "0");
+  assert.equal(convert("temperature", "f", "c", 32), 0);
+  assert.equal(formatNumber(convert("temperature", "f", "c", 32)), "0");
+  assert.equal(formatNumber(convert("temperature", "k", "c", 273.15000000000003)), "0");
+  for (const mid of ["c", "k"]) {
+    const back = convert("temperature", mid, "f", convert("temperature", "f", mid, 0));
+    assert.equal(back, 0, `0 F via ${mid}`);
+    assert.equal(formatNumber(back), "0", `0 F via ${mid}`);
+  }
+  assert.equal(formatNumber(convert("length", "m", "ly", 1)), "1.057e-16");
+  assert.equal(formatNumber(convert("temperature", "f", "c", 32.001)), "0.000555556");
+});
+
 test("converts the shortest and longest length units without rounding away a light-year fraction", () => {
   assert.equal(convert("length", "m", "um", 1), 1_000_000);
   assert.equal(convert("length", "fur", "ft", 1), 660);
