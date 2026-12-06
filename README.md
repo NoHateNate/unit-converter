@@ -53,6 +53,10 @@ This site is a progressive web app.
 
 The service worker saves the app shell on the first visit. Later visits work without a network connection, including the last category and units you picked. When a new version is published, the next online visit replaces the saved copy.
 
+## Keyboard shortcuts
+
+- `Alt` + `S` — swap the From and To units.
+
 ## License
 
 [MIT](LICENSE). Copyright (c) 2026 unit-converter contributors.

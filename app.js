@@ -73,6 +73,12 @@ function bind() {
     update();
     els.swap.focus();
   });
+  document.addEventListener("keydown", (event) => {
+    if (event.altKey && (event.key === "s" || event.key === "S")) {
+      event.preventDefault();
+      els.swap.click();
+    }
+  });
   els.copy.addEventListener("click", copyResult);
   document.querySelector("#converter").addEventListener("submit", (event) => {
     event.preventDefault();
