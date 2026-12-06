@@ -1,0 +1,55 @@
+name: Bug report
+description: Report a conversion, layout, or install problem
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. A short example is enough to reproduce most conversion bugs.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Length
+        - Weight
+        - Temperature
+        - Volume
+        - Area
+        - Speed
+        - Time
+        - Data
+        - Install or offline
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: units
+    attributes:
+      label: Units and value
+      description: The value you typed and the from and to units.
+      placeholder: 1 GB to GiB
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the converter
+        2. Choose a category
+        3. Type a value
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Firefox on Android

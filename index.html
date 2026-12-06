@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Unit Converter</title>
+    <meta name="description" content="Convert length, mass, temperature, volume, area, speed, time, and data size. Private, offline, no tracking.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#101513" media="(prefers-color-scheme: dark)">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Unit Converter">
+    <meta property="og:description" content="Convert length, mass, temperature, volume, area, speed, time, and data size. Private, offline, no tracking.">
+    <meta property="og:url" content="https://nohatenate.github.io/unit-converter/">
+    <meta property="og:image" content="https://nohatenate.github.io/unit-converter/docs/social-preview.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Unit Converter">
+    <meta name="twitter:description" content="Convert length, mass, temperature, volume, area, speed, time, and data size. Private, offline, no tracking.">
+    <meta name="twitter:image" content="https://nohatenate.github.io/unit-converter/docs/social-preview.png">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./favicon.ico" sizes="any">
+    <link rel="icon" href="./icons/icon-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <a class="skip" href="#from-value">Skip to the converter</a>
+    <div class="wrap">
+      <header class="site-header">
+        <div class="brand">
+          <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+            <rect width="48" height="48" rx="12" fill="currentColor"></rect>
+            <path d="M11 17h26M13 17V12M24 17V10M35 17V12M18.5 17v-3M29.5 17v-3" fill="none" stroke="#f0c9a0" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M18.2 33h11.6M13 33l5.2-4.2M13 33l5.2 4.2M35 33l-5.2-4.2M35 33l-5.2 4.2" fill="none" stroke="#f6fffd" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <div>
+            <h1>Unit Converter</h1>
+            <p class="tagline">Private conversions, updated as you type.</p>
+          </div>
+        </div>
+        <p id="offline-badge" class="badge" role="status" hidden>Offline</p>
+      </header>
+
+      <main class="card">
+        <noscript>
+          <p>Unit Converter needs JavaScript to calculate. It does not load any third-party code.</p>
+        </noscript>
+        <form id="converter" autocomplete="off">
+          <fieldset class="categories" aria-describedby="category-hint">
+            <legend>Category</legend>
+            <div id="category-list" class="category-list"></div>
+            <p id="category-hint" class="hint"></p>
+          </fieldset>
+
+          <div class="panels">
+            <div class="field">
+              <label for="from-value">From</label>
+              <div class="control">
+                <input id="from-value" type="text" inputmode="decimal" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="0" aria-describedby="from-error">
+                <label for="from-unit" class="visually-hidden">From unit</label>
+                <select id="from-unit"></select>
+              </div>
+              <p id="from-error" class="error" role="alert"></p>
+            </div>
+
+            <div class="swap-wrap">
+              <button type="button" id="swap">Swap units</button>
+            </div>
+
+            <div class="field">
+              <label for="to-value">To</label>
+              <div class="control">
+                <input id="to-value" type="text" readonly tabindex="0">
+                <label for="to-unit" class="visually-hidden">To unit</label>
+                <select id="to-unit"></select>
+              </div>
+              <div class="copy-row">
+                <button type="button" id="copy" disabled>Copy result</button>
+                <span id="copy-status" class="status" role="status"></span>
+              </div>
+            </div>
+          </div>
+
+          <p id="equation" class="equation" aria-live="polite"></p>
+        </form>
+
+        <section class="all" aria-labelledby="all-heading">
+          <h2 id="all-heading">Other units</h2>
+          <div id="all-units"></div>
+        </section>
+      </main>
+
+      <footer>
+        <p>Calculations stay on this device. After the first visit, the app works offline.</p>
+      </footer>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

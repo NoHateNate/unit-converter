@@ -1,0 +1,15 @@
+{
+  "name": "unit-converter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A private, offline unit converter that runs in the browser.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NoHateNate/unit-converter.git"
+  },
+  "license": "MIT"
+}
