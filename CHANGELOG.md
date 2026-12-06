@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on Keep a Changelog, and this project uses semantic versioning.
+
+## [1.0.0] - 2026-12-06
+
+### Added
+
+- Convert length, weight, temperature, volume, area, speed, time, and data size in the browser.
+- Live results, a swap control, a copy control, and a list of every other unit in the selected category.
+- Decimal (KB, MB, GB) and binary (KiB, MiB, GiB) data units, labeled separately.
+- Temperature conversions that include scale offsets.
+- Rounding to six significant digits so results stay free of floating-point noise.
+- Saved category and unit choices in local storage.
+- Light and dark appearance that follows the system, on phones and desktops.
+- Installable offline app: web manifest, icons, and a versioned service worker.
+
+[1.0.0]: https://github.com/NoHateNate/unit-converter/releases/tag/v1.0.0
