@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 
 The format is based on Keep a Changelog, and this project uses semantic versioning.
 
+## [1.0.2] - 2026-12-06
+
+### Fixed
+
+- Temperature results that are only floating-point noise beside the input now show as 0. Genuine tiny ratios, such as one metre in light-years, still show.
+
 ## [1.0.0] - 2026-12-06
 
 ### Added

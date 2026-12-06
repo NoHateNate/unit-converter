@@ -213,6 +213,11 @@ export function validateValue(categoryId, value) {
   return "";
 }
 
+// Cancellation against an offset leaves a residue of a few ulps. A result this
+// small beside the input is that residue. Linear ratios are not compared here,
+// so a genuine tiny result such as 1 m in light-years still comes through.
+const TEMPERATURE_RELATIVE_EPSILON = 1e-9;
+
 export function convert(categoryId, fromId, toId, value) {
   if (typeof value !== "number" || !Number.isFinite(value)) {
     throw new TypeError("Value must be a finite number");
@@ -221,10 +226,18 @@ export function convert(categoryId, fromId, toId, value) {
   const to = findUnit(categoryId, toId);
   if (from.id === to.id) return value;
   if (categoryId === "temperature") {
-    return fromKelvin(to.id, toKelvin(from.id, value));
+    return snapTemperatureNoise(value, fromKelvin(to.id, toKelvin(from.id, value)));
   }
   if (from.factor === to.factor) return value;
   return (value * from.factor) / to.factor;
+}
+
+function snapTemperatureNoise(input, result) {
+  const scale = Math.abs(input);
+  if (scale !== 0 && Math.abs(result) <= scale * TEMPERATURE_RELATIVE_EPSILON) {
+    return 0;
+  }
+  return result;
 }
 
 /**
@@ -282,8 +295,6 @@ function fromKelvin(unitId, kelvin) {
     case "c":
       return kelvin - 273.15;
     case "f":
-      // Preserve the exact zero point when a Fahrenheit value goes through kelvins.
-      if (kelvin === toKelvin("f", 0)) return 0;
       return ((kelvin - 273.15) * 9) / 5 + 32;
     case "k":
       return kelvin;
