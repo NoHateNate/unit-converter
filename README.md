@@ -1,5 +1,7 @@
 # Unit Converter
 
+Privacy: runs 100% in your browser. No account, no tracking, and your data never leaves your device. Anything saved is stored only in this browser.
+
 A small unit converter that runs entirely in the browser. Pick a category and two units, type a value, and the result updates as you type. The same value is also listed in every other unit in that category.
 
 Nothing is uploaded and there is no tracking. After the first visit the app works offline, and you can install it on a phone or a computer.
