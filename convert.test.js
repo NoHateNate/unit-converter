@@ -179,6 +179,10 @@ test("app shell is static, installable, and wired together", () => {
   assert.match(html, /aria-live/);
   assert.match(html, /prefers-color-scheme/);
   assert.doesNotMatch(html, /googleapis|google-analytics|gtag|cdn\./i);
+  assert.match(
+    html,
+    /Privacy: runs 100% in your browser\. No account, no tracking, and your data never leaves your device\. Anything saved is stored only in this browser\./,
+  );
   assert.match(app, /localStorage/);
   assert.match(app, /serviceWorker\.register\(\s*"\.\/sw\.js"/);
   assert.match(app, /from "\.\/convert\.js"/);
