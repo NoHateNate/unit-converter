@@ -4,7 +4,7 @@ Privacy: runs 100% in your browser. No account, no tracking, and your data never
 
 A small unit converter that runs entirely in the browser. Pick a category and two units, type a value, and the result updates as you type. The same value is also listed in every other unit in that category.
 
-Nothing is uploaded and there is no tracking. After the first visit the app works offline, and you can install it on a phone or a computer.
+Nothing is uploaded and there is no tracking. After the first visit the app works offline, and you can install it on a phone or a computer. The page follows the system light or dark theme until you choose one with the header control. That choice stays in this browser.
 
 **Live demo:** https://nohatenate.github.io/unit-converter/
 
@@ -58,3 +58,5 @@ The service worker saves the app shell on the first visit. Later visits work wit
 ## License
 
 [MIT](LICENSE). Copyright (c) 2026 unit-converter contributors.
+
+`theme.css` and `theme.js` are shared with [screenshot-search](https://github.com/NoHateNate/screenshot-search) and are covered by that same MIT license. The Inter typeface in `fonts/` is licensed under the SIL Open Font License. See [fonts/OFL.txt](fonts/OFL.txt).

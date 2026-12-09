@@ -1,15 +1,22 @@
 // Bump VERSION when a cached file changes so installed copies refresh.
-const VERSION = "1.0.3";
+const VERSION = "1.1.0";
 const CACHE = `unit-converter-${VERSION}`;
 
 const SHELL = [
   "./",
   "./index.html",
+  "./theme.css",
+  "./theme.js",
   "./styles.css",
   "./app.js",
   "./convert.js",
   "./manifest.webmanifest",
+  "./favicon.svg",
   "./favicon.ico",
+  "./logo.svg",
+  "./og.png",
+  "./fonts/inter-latin.woff2",
+  "./fonts/OFL.txt",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-192.png",
