@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file.
 
 The format is based on Keep a Changelog, and this project uses semantic versioning.
 
+## [1.1.0] - 2026-12-09
+
+### Changed
+
+- The page uses the shared theme: indigo accent, Inter, and a light or dark choice saved in this browser.
+- Header, card, controls, and footer follow that theme. A short description and a privacy note sit above the converter.
+
 ## [1.0.2] - 2026-12-06
 
 ### Fixed
