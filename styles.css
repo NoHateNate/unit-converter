@@ -407,3 +407,199 @@ tr[data-current="true"] th {
     border-color: currentColor;
   }
 }
+
+/* Dark theme for this app only. Shared theme.css stays the light/dark
+   contract used by the other tools; these tokens replace its dark palette.
+   The glow is a scrolling page background, so long pages fade to near-black. */
+
+:root[data-theme="dark"] {
+  --color-bg: #09080e;
+  --color-surface: #14131c;
+  --color-ink: #f4f2f8;
+  --color-muted: #c9c3d4;
+  --color-line: #3f3a50;
+  --color-accent: #c4b5fd;
+  --color-accent-hover: #ddd6fe;
+  --color-on-accent: #1c1433;
+  --color-accent-soft: #2b2446;
+  --color-danger: #ffb4bc;
+  --color-danger-soft: #3c242c;
+  --color-badge-bg: #332a50;
+  --color-badge-ink: #efe8ff;
+  --color-focus: #ddd6fe;
+  --color-overlay: rgba(5, 4, 10, 0.74);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 22px 50px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.55);
+  --page-glow:
+    radial-gradient(
+      ellipse 110rem 58rem at 50% -6rem,
+      rgba(206, 130, 255, 0.5) 0%,
+      rgba(176, 96, 250, 0.32) 28%,
+      rgba(140, 74, 226, 0.16) 48%,
+      rgba(96, 50, 180, 0.07) 66%,
+      transparent 84%
+    ),
+    radial-gradient(
+      ellipse 46rem 32rem at 100% -2rem,
+      rgba(132, 164, 255, 0.26) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 36rem 28rem at 0 -1rem,
+      rgba(236, 120, 245, 0.18) 0%,
+      transparent 68%
+    );
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: #09080e;
+    --color-surface: #14131c;
+    --color-ink: #f4f2f8;
+    --color-muted: #c9c3d4;
+    --color-line: #3f3a50;
+    --color-accent: #c4b5fd;
+    --color-accent-hover: #ddd6fe;
+    --color-on-accent: #1c1433;
+    --color-accent-soft: #2b2446;
+    --color-danger: #ffb4bc;
+    --color-danger-soft: #3c242c;
+    --color-badge-bg: #332a50;
+    --color-badge-ink: #efe8ff;
+    --color-focus: #ddd6fe;
+    --color-overlay: rgba(5, 4, 10, 0.74);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+    --shadow-md: 0 22px 50px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.55);
+    --page-glow:
+      radial-gradient(
+        ellipse 110rem 58rem at 50% -6rem,
+        rgba(206, 130, 255, 0.5) 0%,
+        rgba(176, 96, 250, 0.32) 28%,
+        rgba(140, 74, 226, 0.16) 48%,
+        rgba(96, 50, 180, 0.07) 66%,
+        transparent 84%
+      ),
+      radial-gradient(
+        ellipse 46rem 32rem at 100% -2rem,
+        rgba(132, 164, 255, 0.26) 0%,
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 36rem 28rem at 0 -1rem,
+        rgba(236, 120, 245, 0.18) 0%,
+        transparent 68%
+      );
+  }
+}
+
+:root[data-theme="dark"] body {
+  position: relative;
+  z-index: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body {
+    position: relative;
+    z-index: 0;
+  }
+}
+
+:root[data-theme="dark"] body::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 46rem;
+  pointer-events: none;
+  background: var(--page-glow);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 46rem;
+    pointer-events: none;
+    background: var(--page-glow);
+  }
+}
+
+:root[data-theme="dark"] .site-header {
+  background: rgba(9, 8, 14, 0.84);
+  border-bottom-color: rgba(244, 242, 248, 0.08);
+  backdrop-filter: blur(18px) saturate(1.35);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .site-header {
+    background: rgba(9, 8, 14, 0.84);
+    border-bottom-color: rgba(244, 242, 248, 0.08);
+    backdrop-filter: blur(18px) saturate(1.35);
+    -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  }
+}
+
+:root[data-theme="dark"] .app-panel {
+  background:
+    linear-gradient(180deg, rgba(176, 120, 255, 0.1), transparent 8.5rem),
+    var(--color-surface);
+  border-color: rgba(198, 176, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(214, 196, 255, 0.14),
+    var(--shadow-md);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .app-panel {
+    background:
+      linear-gradient(180deg, rgba(176, 120, 255, 0.1), transparent 8.5rem),
+      var(--color-surface);
+    border-color: rgba(198, 176, 255, 0.22);
+    box-shadow:
+      inset 0 1px 0 rgba(214, 196, 255, 0.14),
+      var(--shadow-md);
+  }
+}
+
+:root[data-theme="dark"] button:not(.primary),
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] .category-list label:not(:has(input:checked)) {
+  border-color: #8d86a3;
+}
+
+:root[data-theme="dark"] button:not(.primary):hover,
+:root[data-theme="dark"] .category-list label:not(:has(input:checked)):hover {
+  border-color: color-mix(in srgb, var(--color-accent) 55%, #8d86a3);
+}
+
+:root[data-theme="dark"] .site-footer {
+  border-top-color: rgba(244, 242, 248, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) button:not(.primary),
+  :root:not([data-theme="light"]) input,
+  :root:not([data-theme="light"]) select,
+  :root:not([data-theme="light"]) .category-list label:not(:has(input:checked)) {
+    border-color: #8d86a3;
+  }
+
+  :root:not([data-theme="light"]) button:not(.primary):hover,
+  :root:not([data-theme="light"]) .category-list label:not(:has(input:checked)):hover {
+    border-color: color-mix(in srgb, var(--color-accent) 55%, #8d86a3);
+  }
+
+  :root:not([data-theme="light"]) .site-footer {
+    border-top-color: rgba(244, 242, 248, 0.1);
+  }
+}

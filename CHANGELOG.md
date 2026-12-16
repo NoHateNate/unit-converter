@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 
 The format is based on Keep a Changelog, and this project uses semantic versioning.
 
+## [1.2.0] - 2026-12-16
+
+### Changed
+
+- Dark theme is a near-black page with a soft purple glow at the top that fades out as the page scrolls. Light theme is unchanged. The header theme control still switches between them.
+
 ## [1.1.0] - 2026-12-09
 
 ### Changed
