@@ -1,10 +1,12 @@
 # Unit Converter
 
+![Unit Converter on the Freefall glow banner](docs/banner.png)
+
 Privacy: runs 100% in your browser. No account, no tracking, and your data never leaves your device. Anything saved is stored only in this browser.
 
 A small unit converter that runs entirely in the browser. Pick a category and two units, type a value, and the result updates as you type. The same value is also listed in every other unit in that category.
 
-Nothing is uploaded and there is no tracking. After the first visit the app works offline, and you can install it on a phone or a computer. The page follows the system light or dark theme until you choose one with the header control. That choice stays in this browser.
+Nothing is uploaded and there is no tracking. After the first visit the app works offline, and you can install it on a phone or a computer. The default look is the dark glow theme. The header control can switch to a warm light theme, and that choice stays in this browser.
 
 **Live demo:** https://nohatenate.github.io/unit-converter/
 
@@ -59,4 +61,4 @@ The service worker saves the app shell on the first visit. Later visits work wit
 
 [MIT](LICENSE). Copyright (c) 2026 unit-converter contributors.
 
-`theme.css` and `theme.js` are shared with [screenshot-search](https://github.com/NoHateNate/screenshot-search) and are covered by that same MIT license. The Inter typeface in `fonts/` is licensed under the SIL Open Font License. See [fonts/OFL.txt](fonts/OFL.txt).
+`theme.css` and `theme.js` started from the shared look used by [screenshot-search](https://github.com/NoHateNate/screenshot-search) and are covered by that same MIT license. The glow band is cropped from the Freefall brand reference. The Inter typeface in `fonts/` is licensed under the SIL Open Font License. See [fonts/OFL.txt](fonts/OFL.txt).

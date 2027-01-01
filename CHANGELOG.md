@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 
 The format is based on Keep a Changelog, and this project uses semantic versioning.
 
+## [1.3.0] - 2027-01-01
+
+### Changed
+
+- The default look is a near-black page with the Freefall glow band at the top, cropped from the brand reference art. Accents use orange, yellow, magenta, and indigo. The header control still switches to a warm light theme.
+
 ## [1.2.0] - 2026-12-16
 
 ### Changed
